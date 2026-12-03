@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-keep>NFR Salary-Cap Fantasy</title>
+<meta data-keep name="claude:viewport-fit-sides" content="cover">
+<link data-keep rel="preconnect" href="https://fonts.googleapis.com">
+<link data-keep rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-keep rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Rye&display=swap">
+<style data-keep>
+/* Layout: saddle-leather header band with stitched prize-pool strip, tabs below; content column of event "chute" cards and tables. */
+:root{
+  --bg:#efe7d8; --surface:#fbf7f0; --surface-2:#f3ebdd; --ink:#2b1e14; --muted:#6c5a49; --line:#dccbb2;
+  --band:#3a2516; --band-2:#4a3020; --band-ink:#f6ead6; --band-muted:#cdb79c;
+  --brass:#a8781f; --brass-hi:#e2b65c; --denim:#25466d; --danger:#b3261e; --danger-bg:#f7dcd8; --ok:#2f6b3a; --ok-bg:#dcebd9;
+  --on-accent:#fbf7f0;
+  --display:'Rye', 'Georgia', serif; --body:'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif; --cond:'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15110d; --surface:#211a14; --surface-2:#2a2119; --ink:#f2e7d6; --muted:#b4a089; --line:#3e3226;
+  --band:#24180f; --band-2:#302116; --band-ink:#f6ead6; --band-muted:#bba486;
+  --brass:#e0b25a; --brass-hi:#f0c977; --denim:#8db0dc; --danger:#ef6b5f; --danger-bg:#3d1b17; --ok:#7cc488; --ok-bg:#1b3220;
+  --on-accent:#15110d; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#15110d; --surface:#211a14; --surface-2:#2a2119; --ink:#f2e7d6; --muted:#b4a089; --line:#3e3226;
+  --band:#24180f; --band-2:#302116; --band-ink:#f6ead6; --band-muted:#bba486;
+  --brass:#e0b25a; --brass-hi:#f0c977; --denim:#8db0dc; --danger:#ef6b5f; --danger-bg:#3d1b17; --ok:#7cc488; --ok-bg:#1b3220;
+  --on-accent:#15110d; color-scheme:dark }
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.45; -webkit-text-size-adjust:100%}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--band)}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--brass); outline-offset:2px}
+.wrap{max-width:1080px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+
+/* Header band */
+.top{background:var(--band); color:var(--band-ink); margin-top:calc(-1 * env(safe-area-inset-top,0px)); padding-top:env(safe-area-inset-top,0px)}
+.top-in{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; padding-block:18px 14px}
+.brand{display:flex; align-items:center; gap:14px; min-width:0}
+.badge{font-family:var(--display); font-size:1.35rem; letter-spacing:.04em; color:var(--brass-hi); border:2px solid var(--brass-hi); border-radius:8px; padding:6px 10px 4px; line-height:1; box-shadow:inset 0 0 0 3px var(--band), inset 0 0 0 4px color-mix(in srgb, var(--brass-hi) 45%, transparent)}
+.brand h1{font-family:var(--display); font-weight:400; font-size:clamp(1.25rem, 3.6vw, 1.7rem); margin:0; line-height:1.1; text-wrap:balance}
+.brand p{margin:2px 0 0; color:var(--band-muted); font-size:.85rem}
+.lock{font-family:var(--cond); font-weight:600; letter-spacing:.03em; font-size:.95rem; padding:6px 12px; border-radius:999px; background:var(--band-2); border:1px solid color-mix(in srgb, var(--brass-hi) 40%, transparent); white-space:nowrap}
+.lock b{color:var(--brass-hi)}
+.lock.locked{border-color:color-mix(in srgb, var(--danger) 70%, transparent)}
+.pool{padding-block:0 14px}
+.pool-in{border:2px dashed color-mix(in srgb, var(--brass-hi) 55%, transparent); border-radius:12px; padding:12px 14px; display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:10px 14px; background:var(--band-2)}
+.pool-cell{min-width:0}
+.pool-label{font-family:var(--cond); text-transform:uppercase; letter-spacing:.08em; font-size:.75rem; color:var(--band-muted)}
+.pool-val{font-family:var(--cond); font-weight:700; font-size:1.6rem; line-height:1.1; color:var(--brass-hi)}
+.pool-sub{font-size:.8rem; color:var(--band-muted)}
+.tabs{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none}
+.tabs button{appearance:none; border:0; background:transparent; color:var(--band-muted); font-family:var(--cond); font-weight:600; font-size:1.05rem; letter-spacing:.04em; text-transform:uppercase; padding:12px 14px 11px; border-bottom:3px solid transparent; cursor:pointer; white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--band-ink); border-bottom-color:var(--brass-hi)}
+.tabs button:hover{color:var(--band-ink)}
+@media (max-width:640px){.pool-in{grid-template-columns:1fr 1fr 1fr}.pool-cell.total{grid-column:1/-1}.pool-val{font-size:1.3rem}}
+
+main{padding-block:20px 48px; display:grid; grid-template-columns:minmax(0,1fr); gap:20px}
+#view{min-width:0}
+h2{font-family:var(--cond); font-weight:700; font-size:1.45rem; letter-spacing:.02em; text-transform:uppercase; margin:0; text-wrap:balance}
+h3{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+
+/* Rules */
+.rules{background:var(--surface); border:1px solid var(--line); border-radius:var(--r)}
+.rules summary{cursor:pointer; list-style:none; padding:12px 16px; display:flex; align-items:center; gap:10px; font-family:var(--cond); font-weight:700; text-transform:uppercase; letter-spacing:.05em}
+.rules summary::-webkit-details-marker{display:none}
+.rules summary::after{content:"+"; margin-left:auto; font-size:1.2rem; color:var(--brass)}
+.rules[open] summary::after{content:"–"}
+.rules-body{padding:0 16px 14px; display:grid; gap:10px; grid-template-columns:repeat(auto-fit, minmax(240px,1fr))}
+.rules-body ul{margin:0; padding-left:18px}
+.rules-body li{margin:3px 0}
+.lock-note{grid-column:1/-1; background:var(--danger-bg); color:var(--ink); border-radius:8px; padding:8px 12px; font-weight:600}
+.tier-table{width:100%; border-collapse:collapse; font-size:.9rem}
+.tier-table td{padding:3px 0; border-bottom:1px dotted var(--line)}
+.tier-table td:last-child{text-align:right; font-weight:600}
+
+/* Panels & forms */
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:16px}
+.panel > * + *{margin-top:12px}
+.fields{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media (max-width:560px){.fields{grid-template-columns:1fr}}
+label.f{display:grid; gap:4px; font-family:var(--cond); font-weight:600; letter-spacing:.04em; text-transform:uppercase; font-size:.85rem; color:var(--muted)}
+input.t, select, textarea{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:10px 12px; width:100%; font-family:var(--body); font-size:1rem; text-transform:none; letter-spacing:0; color:var(--ink)}
+textarea{min-height:140px; font-family:ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:.85rem}
+.btn{appearance:none; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); padding:10px 16px; border-radius:8px; font-family:var(--cond); font-weight:700; letter-spacing:.05em; text-transform:uppercase; font-size:1rem; cursor:pointer}
+.btn:hover{border-color:var(--brass)}
+.btn.primary{background:var(--brass); border-color:var(--brass); color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.danger{color:var(--danger)}
+.btn:disabled{opacity:.5; cursor:not-allowed; filter:none}
+.btn.sm{padding:6px 10px; font-size:.85rem}
+.row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.msg{font-weight:600}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--danger)}
+
+/* Budget bar */
+.budget{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:12px 16px; box-shadow:0 6px 14px -10px rgba(0,0,0,.35)}
+.budget-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; align-items:baseline}
+.budget-top .big{font-family:var(--cond); font-weight:700; font-size:1.35rem}
+.bar{height:12px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); overflow:hidden; margin-top:8px}
+.bar > i{display:block; height:100%; width:0; background:var(--ok); transition:width .25s ease, background .25s}
+.budget.over{border-color:var(--danger); background:var(--danger-bg)}
+.budget.over .bar > i{background:var(--danger)}
+.budget.over .big{color:var(--danger)}
+@media (prefers-reduced-motion:reduce){.bar > i{transition:none}}
+
+/* Event cards */
+.cards{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap:12px}
+.pick{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:14px; display:grid; gap:10px; align-content:start; min-width:0}
+.tbpick{grid-column:1/-1; border-style:dashed}
+.tbpick select optgroup{font-weight:700}
+.pick.filled{border-color:color-mix(in srgb, var(--brass) 60%, var(--line))}
+.pick-head{display:flex; align-items:center; gap:10px}
+.chute{font-family:var(--cond); font-weight:700; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.pick-head h3{font-family:var(--cond); font-weight:700; font-size:1.2rem; letter-spacing:.02em}
+.pick-sel{display:flex; align-items:center; gap:12px; min-height:52px}
+.seed{flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-family:var(--cond); font-weight:700; font-size:1.25rem; background:var(--surface-2); border:2px dashed var(--line); color:var(--muted)}
+.pick.filled .seed{background:var(--band); color:var(--brass-hi); border:2px solid var(--brass)}
+.pick-name{min-width:0}
+.pick-name strong{display:block; font-size:1.05rem; overflow-wrap:anywhere}
+.price{font-family:var(--cond); font-weight:700; font-size:1.1rem}
+.chip{display:inline-block; font-family:var(--cond); font-weight:600; font-size:.75rem; letter-spacing:.05em; text-transform:uppercase; padding:2px 8px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); color:var(--muted); vertical-align:middle}
+.chip.warn{background:var(--danger-bg); color:var(--danger); border-color:transparent}
+.chip.gold{background:var(--brass); color:var(--on-accent); border-color:transparent}
+.chip.ok{background:var(--ok-bg); color:var(--ok); border-color:transparent}
+pre.preview{white-space:pre-wrap; background:var(--surface-2); border:1px dashed var(--line); border-radius:8px; padding:12px; margin:0; font-size:.88rem; overflow-wrap:anywhere}
+
+/* Leaderboard */
+.lb{display:grid; gap:8px}
+.lb-head,.lb-row > summary{display:grid; grid-template-columns:3rem minmax(0,1fr) 8.5rem 12rem 1.5rem; gap:10px; align-items:center; padding:10px 14px}
+.lb-head{font-family:var(--cond); text-transform:uppercase; letter-spacing:.08em; font-size:.75rem; color:var(--muted); padding-block:0}
+.lb-row{background:var(--surface); border:1px solid var(--line); border-radius:var(--r)}
+.lb-row > summary{cursor:pointer; list-style:none}
+.lb-row > summary::-webkit-details-marker{display:none}
+.lb-row > summary::after{content:"▾"; color:var(--brass); justify-self:end; transition:transform .2s}
+.lb-row[open] > summary::after{transform:rotate(180deg)}
+.rank{font-family:var(--cond); font-weight:700; font-size:1.5rem; text-align:center}
+.lb-row.p1 {border-color:var(--brass); box-shadow:inset 4px 0 0 var(--brass)}
+.lb-row.p2, .lb-row.p3 {box-shadow:inset 4px 0 0 color-mix(in srgb, var(--brass) 45%, transparent)}
+.lb-name{font-weight:700; font-size:1.05rem; overflow-wrap:anywhere}
+.pts{font-family:var(--cond); font-weight:700; font-size:1.3rem; text-align:right}
+.tb{text-align:right; color:var(--muted)}
+.lb-detail{padding:0 14px 14px; overflow-x:auto}
+.lb-mobile{display:none}
+@media (max-width:620px){
+  .lb-head{display:none}
+  .lb-row > summary{grid-template-columns:2.4rem minmax(0,1fr) auto 1.2rem}
+  .lb-row .tb{display:none}
+  .lb-mobile{display:block; font-size:.8rem; color:var(--muted)}
+}
+table.data{width:100%; border-collapse:collapse; font-size:.92rem}
+table.data th{font-family:var(--cond); text-transform:uppercase; letter-spacing:.06em; font-size:.75rem; color:var(--muted); text-align:left; padding:6px 8px; border-bottom:2px solid var(--line); white-space:nowrap}
+table.data td{padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:middle}
+table.data td.r, table.data th.r{text-align:right}
+.empty{text-align:center; padding:36px 16px; background:var(--surface); border:1px dashed var(--line); border-radius:var(--r)}
+.empty h3{font-family:var(--cond); font-size:1.3rem; text-transform:uppercase; letter-spacing:.04em}
+
+/* Commissioner grid */
+.ev-filter{display:flex; flex-wrap:wrap; gap:6px}
+.ev-filter button{appearance:none; border:1px solid var(--line); background:var(--surface-2); border-radius:999px; padding:6px 12px; font-family:var(--cond); font-weight:600; letter-spacing:.03em; cursor:pointer}
+.ev-filter button[aria-pressed="true"]{background:var(--band); color:var(--band-ink); border-color:var(--band)}
+.grid-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:8px; max-height:70vh; overflow-y:auto}
+table.pay{border-collapse:separate; border-spacing:0; font-size:.88rem; min-width:100%}
+table.pay th, table.pay td{padding:4px; border-bottom:1px solid var(--line); background:var(--surface); white-space:nowrap}
+table.pay thead th{position:sticky; top:0; z-index:2; background:var(--surface-2); font-family:var(--cond); text-transform:uppercase; letter-spacing:.05em; font-size:.75rem; color:var(--muted); padding:8px 4px}
+table.pay .sticky-c{position:sticky; left:0; z-index:1; min-width:170px; max-width:210px}
+table.pay thead .sticky-c{z-index:3}
+table.pay tr.evrow td{background:var(--band); color:var(--band-ink); font-family:var(--cond); font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:6px 8px}
+table.pay input{width:84px; padding:6px; border:1px solid var(--line); border-radius:6px; background:var(--bg); text-align:right; font-variant-numeric:tabular-nums; font-size:.88rem}
+table.pay input.nm{width:100%; text-align:left; background:transparent; border-color:transparent; font-weight:600; font-size:.9rem}
+table.pay input.nm:hover, table.pay input.nm:focus{border-color:var(--line); background:var(--bg)}
+table.pay input.has{border-color:var(--brass); background:color-mix(in srgb, var(--brass) 12%, var(--bg))}
+table.pay td.tot{font-weight:700; text-align:right; padding-right:10px; font-variant-numeric:tabular-nums}
+.sd{display:inline-block; min-width:2.2em; color:var(--muted); font-family:var(--cond); font-weight:700}
+.results{display:grid; gap:6px; margin:0; padding:0; list-style:none}
+.results li{padding:8px 12px; border-radius:8px; background:var(--surface-2)}
+.results li.ok{background:var(--ok-bg)} .results li.bad{background:var(--danger-bg)}
+.note{font-size:.85rem; color:var(--muted)}
+.footer{padding-block:0 32px; color:var(--muted); font-size:.8rem}
+</style>
+<div id="app"></div>
+<script data-keep id="league-data" type="application/json">{"version":1,"updatedAt":"2026-12-03T19:30:00.000Z","leagueName":"NFR Salary-Cap Fantasy","buyIn":20,"cap":650000,"lockISO":"2026-12-04T01:45:00.000Z","events":[{"key":"BB","label":"Bareback Riding","list":["Bradlee Miller","Jacob Lees","Jess Pope","Kade Sonnier","Keenan Hayes","Cooper Cooke","Clayton Biglow","Leighton Berry","R.C. Landingham","Cole Reiner","Jayco Roper","Tanner Aus","Luke Thrash","Garrett Shadbolt","Mason Stuller"]},{"key":"SW","label":"Steer Wrestling","list":["Jesse Brown","Tyler Waguespack","Cash Robb","Dalton Massey","Rowdy Parrott","Seth Peterson","Ty Erickson","Tristan Martin","J.D. Struxness","Riley Duvall","Gavin Soileau","Mike McGinn","Bridger Anderson","Trisyn Kalawaia","Holden Myers"]},{"key":"TRH","label":"Team Roping – Header","list":["Kaleb Driggers","Tyler Tryan","Korbin Rice","James Arviso","Lightning Aguilera","Andrew Ward","Tanner Tomlinson","Jake Smith","Cody Snow","Derrick Begay","Brye Crites","Dustin Egusquiza","Clay Smith","Ketch Kelton","Dawson Graham"]},{"key":"TRL","label":"Team Roping – Heeler","list":["Junior Nogueira","Nicky Northcott","Cooper Freeman","Levi Lord","Jake Long","Coleby Payne","Ross Ashford","Lane Mitchell","Kaden Profili","Denton Dunning","Douglas Rich","Dillon Graham","Trey Yates","J.C. Flake","Colter Todd"]},{"key":"SB","label":"Saddle Bronc Riding","list":["Rusty Wright","Zeke Thurston","Stetson Wright","Ryder Wright","Sage Newman","Kade Bruno","Brody Wells","Wyatt Casper","Chase Brooks","Waitley Sharon","Quinten Taylor","Kolby Wanchuk","Statler Wright","Damian Brennan","Ben Andersen"]},{"key":"TD","label":"Tie-Down Roping","list":["Riley Webb","Haven Meged","Joel Harris","Kincade Henry","Shane Hanchey","Ty Harris","Trevor Hale","Brushton Minton","John Douch","Cory Solomon","Zack Jongbloed","Tyler \"Buck\" Calhoun","Bryce Derrer","Shad Mayfield","Quade Hiatt"]},{"key":"BR","label":"Barrel Racing","list":["Hayle Gibson-Stillwell","Emily Beisel","Carlee Otero","Kassie Mowry","Hailey Kinsel","Michelle Alley","Tayla Moeykens","Megan McLeod-Sprague","Lisa Lockhart","Sydney Graham","Katelyn Scott","Makenzie Mayes","Kathy Grimes","Andrea Busby","Tricia Aldridge"]},{"key":"BU","label":"Bull Riding","list":["Noah Lee","Tristen Hutchings","Luke Mackey","Stetson Wright","T.J. Gray","John Crimber","Hayden Welsh","Qynn Andersen","Hudson Bolton","Lane Vaughan","Colten Fritzlan","Braxton Whitesell","Cooper James","Josh Frost","Jake Gardner"]}],"notes":{},"earn":{},"players":[]}</script>
+<script data-keep id="app-js">
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var LS={get:function(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+var K_STATE='nfr26.league.v1', K_DRAFT='nfr26.draft.v1', K_EVF='nfr26.evfilter';
+var EMBED=JSON.parse($('#league-data').textContent);
+var S=(function(){var l=LS.get(K_STATE); if(l&&l.updatedAt&&l.version===EMBED.version&&(!EMBED.updatedAt||l.updatedAt>EMBED.updatedAt)) return l; return JSON.parse(JSON.stringify(EMBED));})();
+var ROUNDS=['R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','Avg'];
+var TIERS=[[2,130000],[4,110000],[7,90000],[10,75000],[13,60000],[15,45000]];
+function price(seed){for(var i=0;i<TIERS.length;i++) if(seed<=TIERS[i][0]) return TIERS[i][1]; return 45000;}
+function money(n){return '$'+Math.round(n||0).toLocaleString('en-US')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function parseNum(v){var n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0}
+function ev(key){for(var i=0;i<S.events.length;i++) if(S.events[i].key===key) return S.events[i]; return null}
+function cById(id){if(!id) return null; var p=id.split('-'), e=ev(p[0]), seed=+p[1]; if(!e||!e.list[seed-1]) return null; return {id:id, ev:e.key, evLabel:e.label, seed:seed, name:e.list[seed-1], price:price(seed), note:(S.notes||{})[id]}}
+function earnArr(id){var a=S.earn[id]; return a&&a.length===11?a:[0,0,0,0,0,0,0,0,0,0,0]}
+function cTotal(id){return earnArr(id).reduce(function(s,v){return s+(+v||0)},0)}
+function salary(picks){var t=0; S.events.forEach(function(e){var c=cById(picks[e.key]); if(c) t+=c.price}); return t}
+function pTotal(p){var t=0; S.events.forEach(function(e){if(p.picks[e.key]) t+=cTotal(p.picks[e.key])}); return t}
+function save(){S.updatedAt=new Date().toISOString(); LS.set(K_STATE,S)}
+function anyEarnings(){for(var k in S.earn) if(cTotal(k)>0) return true; return false}
+function fmtTime(iso){try{return new Date(iso).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return iso}}
+
+/* ---------- Shell ---------- */
+var TABS=[['builder','Team Builder'],['leaderboard','Leaderboard'],['commish','Payouts & Commish']];
+var current='builder';
+function shell(){
+  $('#app').innerHTML=
+  '<header class="top"><div class="wrap top-in"><div class="brand"><span class="badge">NFR</span><div><h1>Salary-Cap Fantasy</h1><p>2026 Wrangler National Finals Rodeo · Las Vegas · Dec 3–12</p></div></div><div class="lock" id="lock" role="status"></div></div>'+
+  '<div class="wrap pool"><div class="pool-in" id="pool"></div></div>'+
+  '<nav class="wrap tabs" role="tablist" aria-label="Sections">'+TABS.map(function(t){return '<button role="tab" id="tab-'+t[0]+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</nav></header>'+
+  '<main class="wrap"><details class="rules" id="rules"><summary>How to play &amp; rules</summary><div class="rules-body" id="rules-body"></div></details><div id="view"></div></main>'+
+  '<footer class="wrap footer" id="footer"></footer>';
+  $$('.tabs button').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.tab)})});
+  try{ if(!LS.get('nfr26.rulesSeen')) $('#rules').open=true; }catch(e){}
+  $('#rules').addEventListener('toggle',function(){LS.set('nfr26.rulesSeen',1)});
+}
+function renderRules(){
+  var lockLocal=new Date(S.lockISO);
+  $('#rules-body').innerHTML=
+   '<div class="lock-note">Rosters lock before Round 1 tonight: Dec 3, 2026 at 5:45 PM PT / 7:45 PM CT. Send your lineup to the commissioner before then.</div>'+
+   '<div><strong>How to play</strong><ul>'+
+   '<li>Build a team in <b>Team Builder</b>: 1 contestant from each of the 8 events.</li>'+
+   '<li>Stay at or under the <b>'+money(S.cap)+'</b> salary cap.</li>'+
+   '<li>Choose a <b>tiebreaker pick</b>: any one contestant from any event, with no salary cap. It doesn\'t add to your points.</li>'+
+   '<li>Tap <b>Copy lineup</b> and paste it to the commissioner in the group chat with your '+money(S.buyIn)+' buy-in.</li></ul></div>'+
+   '<div><strong>Scoring</strong><ul>'+
+   '<li>$1 of real NFR prize money = 1 point.</li>'+
+   '<li>Counts Rounds 1–10 payouts plus the final NFR Average payout.</li>'+
+   '<li>Team roping headers and heelers score individually.</li>'+
+   '<li>Ties go to the team whose tiebreaker pick won more NFR money.</li>'+
+   '<li>Payouts: 1st 60%, 2nd 30%, 3rd 10% of the pot.</li></ul></div>'+
+   '<div><strong>Salary by regular-season seed</strong><table class="tier-table num"><tbody>'+
+   '<tr><td>Seeds 1–2</td><td>$130,000</td></tr><tr><td>Seeds 3–4</td><td>$110,000</td></tr><tr><td>Seeds 5–7</td><td>$90,000</td></tr><tr><td>Seeds 8–10</td><td>$75,000</td></tr><tr><td>Seeds 11–13</td><td>$60,000</td></tr><tr><td>Seeds 14–15</td><td>$45,000</td></tr></tbody></table></div>';
+}
+function renderPool(){
+  var n=S.players.length, pot=n*S.buyIn;
+  $('#pool').innerHTML=
+   '<div class="pool-cell total"><div class="pool-label">Prize pool</div><div class="pool-val num">'+money(pot)+'</div><div class="pool-sub num">'+n+' '+(n===1?'entry':'entries')+' × '+money(S.buyIn)+' buy-in</div></div>'+
+   [['1st',.6],['2nd',.3],['3rd',.1]].map(function(p){return '<div class="pool-cell"><div class="pool-label">'+p[0]+' · '+Math.round(p[1]*100)+'%</div><div class="pool-val num">'+money(pot*p[1])+'</div></div>'}).join('');
+}
+function isLocked(){return Date.now()>=new Date(S.lockISO).getTime()}
+function renderLock(){
+  var el=$('#lock'), ms=new Date(S.lockISO).getTime()-Date.now();
+  if(ms<=0){el.className='lock locked'; el.innerHTML='Rosters <b>locked</b> · NFR underway'; return}
+  var h=Math.floor(ms/3600000), m=Math.floor(ms%3600000/60000), d=Math.floor(h/24);
+  var t=d>0?(d+'d '+(h%24)+'h'):(h>0?(h+'h '+m+'m'):(m+'m'));
+  el.className='lock'; el.innerHTML='Rosters lock in <b>'+t+'</b> · 5:45 PM PT';
+}
+function renderFooter(){
+  $('#footer').innerHTML='Data last updated '+esc(fmtTime(S.updatedAt))+'. Seeds are 2026 final regular-season standings (PRCA through Sept 30; WPRA for barrel racing). Payouts entered by the commissioner.';
+}
+function go(tab){
+  if(!TABS.some(function(t){return t[0]===tab})) tab='builder';
+  current=tab;
+  $$('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===tab?'true':'false')});
+  if(location.hash!=='#'+tab){try{history.replaceState(null,'','#'+tab)}catch(e){location.hash=tab}}
+  ({builder:renderBuilder,leaderboard:renderLeaderboard,commish:renderCommish})[tab]();
+}
+function refreshChrome(){renderPool(); renderFooter();}
+
+/* ---------- Tab 1: Team Builder ---------- */
+var D=LS.get(K_DRAFT)||{name:'',tbp:'',picks:{}}; if(D.tbp===undefined) D.tbp='';
+function saveDraft(){LS.set(K_DRAFT,D)}
+function renderBuilder(){
+  var v=$('#view');
+  v.innerHTML=
+  '<section style="display:grid;gap:14px">'+
+  '<div class="panel"><div class="fields">'+
+   '<label class="f" for="b-name">Your name<input class="t" id="b-name" autocomplete="nickname" placeholder="e.g. Brady" value="'+esc(D.name)+'"></label>'+
+  '</div></div>'+
+  '<div class="budget" id="budget" aria-live="polite"></div>'+
+  '<div class="cards">'+S.events.map(function(e,i){return '<article class="pick" id="card-'+e.key+'"><div class="pick-head"><div><div class="chute">Event '+(i+1)+' of 8</div><h3>'+esc(e.label)+'</h3></div></div>'+
+    '<div class="pick-sel" id="ps-'+e.key+'"></div>'+
+    '<select id="sel-'+e.key+'" data-ev="'+e.key+'" aria-label="'+esc(e.label)+' pick"><option value="">Choose a contestant…</option>'+
+    e.list.map(function(n,j){var id=e.key+'-'+(j+1);return '<option value="'+id+'"'+(D.picks[e.key]===id?' selected':'')+'>#'+(j+1)+'  '+esc(n)+'  ·  '+money(price(j+1))+'</option>'}).join('')+
+    '</select></article>'}).join('')+'</div>'+
+  '<article class="pick tbpick" id="card-TB"><div class="pick-head"><div><div class="chute">Tiebreaker · no salary cap</div><h3>Tiebreaker pick</h3></div></div>'+
+  '<div class="pick-sel" id="ps-TB"></div>'+
+  '<select id="sel-TB" aria-label="Tiebreaker pick"><option value="">Choose anyone from any event…</option>'+
+  S.events.map(function(e){return '<optgroup label="'+esc(e.label)+'">'+e.list.map(function(n,j){var id=e.key+'-'+(j+1);return '<option value="'+id+'"'+(D.tbp===id?' selected':'')+'>#'+(j+1)+'  '+esc(n)+'</option>'}).join('')+'</optgroup>'}).join('')+
+  '</select><p class="note" style="margin:0">Pick anyone: it can be a top seed or someone already on your team. It doesn\'t count toward your salary or points. If two teams tie on points, the one whose tiebreaker pick won more NFR money wins.</p></article>'+
+  '<div class="panel"><div class="row"><button class="btn primary" id="copy">Copy lineup for group chat</button><button class="btn" id="clear-pick">Clear picks</button><span class="msg" id="copy-msg" role="status"></span></div>'+
+  '<p class="note" id="missing"></p><pre class="preview" id="preview"></pre><textarea id="copy-fallback" hidden readonly aria-label="Lineup text to copy"></textarea></div>'+
+  '</section>';
+  $('#b-name').addEventListener('input',function(e){D.name=e.target.value;saveDraft();updBuilder()});
+  $('#sel-TB').addEventListener('change',function(e){D.tbp=e.target.value;saveDraft();updBuilder()});
+  $$('select[data-ev]').forEach(function(s){s.addEventListener('change',function(){D.picks[s.dataset.ev]=s.value||undefined; if(!s.value) delete D.picks[s.dataset.ev]; saveDraft(); updBuilder()})});
+  $('#clear-pick').addEventListener('click',function(){D.picks={}; D.tbp=''; saveDraft(); renderBuilder()});
+  $('#copy').addEventListener('click',copyLineup);
+  updBuilder();
+}
+function lineupText(){
+  var used=salary(D.picks);
+  var lines=['NFR FANTASY LINEUP','Player: '+(D.name.trim()||'(no name)')];
+  S.events.forEach(function(e){var c=cById(D.picks[e.key]); lines.push(e.label+': '+(c?c.name+' (#'+c.seed+') '+money(c.price):'(no pick)'))});
+  lines.push('Salary Used: '+money(used)+' / '+money(S.cap));
+  var tc=cById(D.tbp); lines.push('Tiebreaker Pick: '+(tc?tc.name+' ('+tc.evLabel+' #'+tc.seed+')':'(none)'));
+  return lines.join('\n');
+}
+function builderProblems(){
+  var p=[]; if(!D.name.trim()) p.push('your name');
+  var miss=S.events.filter(function(e){return !cById(D.picks[e.key])}).map(function(e){return e.label});
+  if(miss.length) p.push(miss.length===8?'all 8 picks':'a pick for '+miss.join(', '));
+  if(!cById(D.tbp)) p.push('a tiebreaker pick');
+  return p;
+}
+function updBuilder(){
+  var used=salary(D.picks), left=S.cap-used, over=used>S.cap, count=0;
+  S.events.forEach(function(e){
+    var c=cById(D.picks[e.key]), card=$('#card-'+e.key), ps=$('#ps-'+e.key); if(c) count++;
+    card.classList.toggle('filled',!!c);
+    ps.innerHTML=c?'<span class="seed" aria-label="Seed '+c.seed+'">#'+c.seed+'</span><div class="pick-name"><strong>'+esc(c.name)+'</strong><span class="price num">'+money(c.price)+'</span>'+(cTotal(c.id)?' <span class="chip ok num">Won '+money(cTotal(c.id))+'</span>':'')+(c.note?' <span class="chip warn" title="'+esc(c.note)+'">name unconfirmed</span>':'')+'</div>'
+      :'<span class="seed">–</span><div class="pick-name muted">No pick yet</div>';
+  });
+  var tc=cById(D.tbp); $('#card-TB').classList.toggle('filled',!!tc);
+  $('#ps-TB').innerHTML=tc?'<span class="seed">#'+tc.seed+'</span><div class="pick-name"><strong>'+esc(tc.name)+'</strong><span class="muted small">'+esc(tc.evLabel)+'</span>'+(cTotal(tc.id)?' <span class="chip ok num">Won '+money(cTotal(tc.id))+'</span>':'')+'</div>':'<span class="seed">–</span><div class="pick-name muted">No tiebreaker pick yet</div>';
+  var b=$('#budget'); b.classList.toggle('over',over);
+  b.innerHTML='<div class="budget-top"><div><span class="big num">'+(over?'Over by '+money(-left):money(left)+' left')+'</span></div><div class="muted num">'+money(used)+' of '+money(S.cap)+' used · '+count+'/8 picks</div></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+S.cap+'" aria-valuenow="'+used+'"><i style="width:'+Math.min(100,used/S.cap*100)+'%"></i></div>';
+  var probs=builderProblems(), btn=$('#copy'), locked=isLocked();
+  if(over) probs.push('to get under the '+money(S.cap)+' cap');
+  btn.disabled=probs.length>0||locked;
+  $('#missing').textContent=locked?'Rosters are locked for 2026. Lineups can no longer be submitted.':(probs.length?'Still needed: '+probs.join('; ')+'.':'Ready to send. Paste it in the group chat for the commissioner.');
+  $('#missing').className='note'+(probs.length&&!locked?'':' msg ok');
+  if(locked) $('#missing').className='note msg bad';
+  $('#preview').textContent=lineupText();
+}
+function copyText(text,fallbackEl,msgEl,okMsg){
+  function fallback(){fallbackEl.hidden=false; fallbackEl.value=text; fallbackEl.focus(); fallbackEl.select(); msgEl.className='msg bad'; msgEl.textContent='Copy blocked here. The text is selected below: copy it manually.'}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){msgEl.className='msg ok';msgEl.textContent=okMsg;fallbackEl.hidden=true},fallback)}
+    else fallback();
+  }catch(e){fallback()}
+}
+function copyLineup(){copyText(lineupText(),$('#copy-fallback'),$('#copy-msg'),'Copied. Paste it in the group chat.')}
+
+/* ---------- Tab 2: Leaderboard ---------- */
+function standings(){
+  var rows=S.players.map(function(p){var t=pTotal(p);return {p:p,total:t,tbe:p.tbp?cTotal(p.tbp):-1}});
+  rows.sort(function(a,b){return b.total-a.total||b.tbe-a.tbe||a.p.name.localeCompare(b.p.name)});
+  rows.forEach(function(r,i){var prev=rows[i-1]; r.rank=(prev&&prev.total===r.total&&prev.tbe===r.tbe)?prev.rank:i+1});
+  return rows;
+}
+function tbLabel(p){var c=cById(p.tbp); return c?esc(c.name)+' · '+money(cTotal(c.id)):'none'}
+function renderLeaderboard(){
+  var v=$('#view'), rows=standings(), pot=S.players.length*S.buyIn, share={1:.6,2:.3,3:.1};
+  if(!rows.length){v.innerHTML='<div class="empty"><h3>No teams yet</h3><p class="muted">Rosters show up here once the commissioner pastes them in on the Payouts &amp; Commish tab.<br>Build yours on the Team Builder tab and send it before 5:45 PM PT.</p></div>';return}
+  var started=anyEarnings();
+  v.innerHTML='<section style="display:grid;gap:12px"><div class="row" style="justify-content:space-between"><h2>Standings</h2><span class="muted small">'+(started?'Updated '+esc(fmtTime(S.updatedAt)):'Round 1 is tonight. Points appear after payouts are posted.')+'</span></div>'+
+  '<div class="lb"><div class="lb-head"><span style="text-align:center">Rank</span><span>Player</span><span style="text-align:right">Points</span><span style="text-align:right">Tiebreaker</span><span></span></div>'+
+  rows.map(function(r){
+    var sal=salary(r.p.picks), prize=share[r.rank]&&started?' <span class="chip gold num">'+money(pot*share[r.rank])+'</span>':'';
+    return '<details class="lb-row p'+r.rank+'"><summary><span class="rank num">'+r.rank+'</span><span><span class="lb-name">'+esc(r.p.name)+'</span>'+prize+(sal>S.cap?' <span class="chip warn">over cap</span>':'')+'<span class="lb-mobile num">Tiebreaker: '+tbLabel(r.p)+'</span></span><span class="pts num">'+r.total.toLocaleString('en-US')+'</span><span class="tb small">'+tbLabel(r.p)+'</span></summary>'+
+    '<div class="lb-detail"><table class="data num"><thead><tr><th>Event</th><th>Pick</th><th class="r">Seed</th><th class="r">Salary</th><th class="r">Earnings</th></tr></thead><tbody>'+
+    S.events.map(function(e){var c=cById(r.p.picks[e.key]);return '<tr><td class="muted">'+esc(e.label)+'</td><td><strong>'+(c?esc(c.name):'<span class="muted">none</span>')+'</strong></td><td class="r">'+(c?'#'+c.seed:'')+'</td><td class="r">'+(c?money(c.price):'')+'</td><td class="r"><strong>'+(c?money(cTotal(c.id)):'')+'</strong></td></tr>'}).join('')+
+    '<tr><td colspan="3"><strong>Total</strong></td><td class="r">'+money(sal)+'</td><td class="r"><strong>'+money(r.total)+'</strong></td></tr>'+
+    (function(){var c=cById(r.p.tbp);return '<tr><td class="muted">Tiebreaker pick</td><td><strong>'+(c?esc(c.name):'<span class="muted">none</span>')+'</strong>'+(c?' <span class="muted small">'+esc(c.evLabel)+'</span>':'')+'</td><td class="r">'+(c?'#'+c.seed:'')+'</td><td class="r muted">no cap</td><td class="r">'+(c?money(cTotal(c.id)):'')+'</td></tr>'})()+
+    '</tbody></table></div></details>';
+  }).join('')+'</div></section>';
+}
+
+/* ---------- Tab 3: Payouts & Commissioner ---------- */
+var evFilter=LS.get(K_EVF)||'BB';
+function renderCommish(){
+  var v=$('#view');
+  v.innerHTML=
+  '<section class="panel"><div class="row" style="justify-content:space-between"><h2>Nightly payouts</h2><span class="note">Edits save in this browser as you type.</span></div>'+
+  '<p class="note">Enter what each contestant won in each go-round, and the NFR Average payout after Round 10. Enter team roping header and heeler payouts separately (each gets their own check). Click a name to fix a spelling or a replacement.</p>'+
+  '<div class="ev-filter" id="evf">'+S.events.map(function(e){return '<button data-k="'+e.key+'" aria-pressed="'+(evFilter===e.key)+'">'+esc(e.label)+'</button>'}).join('')+'<button data-k="ALL" aria-pressed="'+(evFilter==='ALL')+'">All 120</button></div>'+
+  '<div class="grid-wrap"><table class="pay" id="paytable"><thead><tr><th class="sticky-c" style="text-align:left">Contestant</th>'+ROUNDS.map(function(r){return '<th>'+r+'</th>'}).join('')+'<th>Total</th></tr></thead><tbody id="paybody"></tbody></table></div></section>'+
+
+  '<section class="panel"><h2>Add submitted rosters</h2><p class="note">Paste one or more lineups straight from the group chat (the text from the Copy lineup button). A player with the same name gets replaced.</p>'+
+  '<textarea id="paste" placeholder="NFR FANTASY LINEUP&#10;Player: Name&#10;Bareback Riding: Jess Pope (#3) $110,000&#10;…&#10;Tiebreaker Pick: Noah Lee (Bull Riding #1)"></textarea>'+
+  '<div class="row"><button class="btn primary" id="add-rosters">Add rosters</button><button class="btn" id="clear-paste">Clear box</button></div><ul class="results" id="paste-res"></ul>'+
+  '<div id="plist"></div></section>'+
+
+  '<section class="panel"><h2>Save &amp; re-host</h2><p class="note">Your edits only live in this browser until you export. Export builds a new index.html with tonight\'s payouts and rosters baked in. Upload it to replace the hosted file, and everyone sees the update.</p>'+
+  '<div class="row"><button class="btn primary" id="export">Export updated file / code</button><button class="btn" id="dl" hidden>Download index.html</button><button class="btn" id="copy-code" hidden>Copy code</button><span class="msg" id="exp-msg" role="status"></span></div>'+
+  '<textarea id="exp-code" hidden readonly aria-label="Updated index.html code" style="min-height:180px"></textarea>'+
+  '<div class="row" style="margin-top:16px"><button class="btn danger sm" id="reset">Discard my local edits</button><span class="msg" id="reset-msg"></span></div></section>';
+
+  $$('#evf button').forEach(function(b){b.addEventListener('click',function(){evFilter=b.dataset.k;LS.set(K_EVF,evFilter);$$('#evf button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});renderPayBody()})});
+  renderPayBody();
+  $('#paytable').addEventListener('change',onPayChange);
+  $('#add-rosters').addEventListener('click',addRosters);
+  $('#clear-paste').addEventListener('click',function(){$('#paste').value='';$('#paste-res').innerHTML=''});
+  $('#export').addEventListener('click',doExport);
+  $('#dl').addEventListener('click',function(){download($('#exp-code').value)});
+  $('#copy-code').addEventListener('click',function(){copyText($('#exp-code').value,$('#exp-code'),$('#exp-msg'),'Code copied.'); $('#exp-code').hidden=false});
+  var armed=false;
+  $('#reset').addEventListener('click',function(){
+    if(!armed){armed=true;$('#reset').textContent='Tap again to discard';$('#reset-msg').className='msg bad';$('#reset-msg').textContent='This reloads the published data and drops unsaved payouts and rosters.';return}
+    LS.del(K_STATE); S=JSON.parse(JSON.stringify(EMBED)); refreshChrome(); renderCommish();
+  });
+  renderPlayerList();
+}
+function renderPayBody(){
+  var evs=evFilter==='ALL'?S.events:S.events.filter(function(e){return e.key===evFilter});
+  $('#paybody').innerHTML=evs.map(function(e){
+    return (evFilter==='ALL'?'<tr class="evrow"><td class="sticky-c" colspan="1">'+esc(e.label)+'</td><td colspan="12"></td></tr>':'')+
+    e.list.map(function(n,j){var id=e.key+'-'+(j+1), a=earnArr(id);
+      return '<tr data-id="'+id+'"><td class="sticky-c"><span class="sd">#'+(j+1)+'</span><input class="nm" data-name="'+id+'" value="'+esc(n)+'" aria-label="Name, '+esc(e.label)+' seed '+(j+1)+'" style="width:calc(100% - 2.6em)"></td>'+
+      a.map(function(val,r){return '<td><input class="'+(val?'has':'')+'" inputmode="numeric" data-id="'+id+'" data-r="'+r+'" value="'+(val?Number(val).toLocaleString('en-US'):'')+'" aria-label="'+esc(n)+' '+ROUNDS[r]+'"></td>'}).join('')+
+      '<td class="tot" id="tot-'+id+'">'+money(cTotal(id))+'</td></tr>'}).join('');
+  }).join('');
+}
+function onPayChange(ev){
+  var t=ev.target;
+  if(t.dataset.name){var p=t.dataset.name.split('-'), E=S.events.filter(function(x){return x.key===p[0]})[0]; var nv=t.value.trim(); if(nv){E.list[+p[1]-1]=nv; save(); refreshChrome()} else t.value=E.list[+p[1]-1]; return}
+  if(t.dataset.r===undefined) return;
+  var id=t.dataset.id, r=+t.dataset.r, n=parseNum(t.value);
+  var a=earnArr(id).slice(); a[r]=n;
+  if(a.some(function(x){return x})) S.earn[id]=a; else delete S.earn[id];
+  t.value=n?n.toLocaleString('en-US'):''; t.classList.toggle('has',!!n);
+  $('#tot-'+id).textContent=money(cTotal(id));
+  save(); refreshChrome();
+}
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+var EV_RX={BB:/bareback/i,SW:/steer|bulldog/i,TRH:/head/i,TRL:/heel/i,SB:/bronc/i,TD:/tie.?down|calf/i,BR:/barrel/i,BU:/bull\s*rid|^\s*bulls?\b/i};
+function matchContestant(e,rest){
+  var seedM=rest.match(/#\s*(\d{1,2})/), nameTxt=norm(rest.replace(/\(.*?\)/g,'').replace(/\$[\d,\.]+/g,''));
+  if(!nameTxt&&!seedM) return null;
+  for(var j=0;j<e.list.length;j++) if(norm(e.list[j])===nameTxt) return e.key+'-'+(j+1);
+  var cands=[];
+  for(j=0;j<e.list.length;j++){var nn=norm(e.list[j]); if(nameTxt&&(nn.indexOf(nameTxt)>=0||nameTxt.indexOf(nn)>=0)) cands.push(j)}
+  if(cands.length===1) return e.key+'-'+(cands[0]+1);
+  if(nameTxt){var last=nameTxt.split(' ').pop(); cands=[]; for(j=0;j<e.list.length;j++){if(norm(e.list[j]).split(' ').pop()===last) cands.push(j)}
+    if(cands.length===1) return e.key+'-'+(cands[0]+1);
+    if(cands.length>1&&seedM){var s=+seedM[1]; if(cands.indexOf(s-1)>=0) return e.key+'-'+s}}
+  if(seedM&&!nameTxt){var sd=+seedM[1]; if(sd>=1&&sd<=e.list.length) return e.key+'-'+sd}
+  return null;
+}
+function matchAny(rest){
+  var paren=(rest.match(/\(([^)]*)\)/)||[])[1]||'', key=null;
+  ['TRH','TRL','BB','SW','SB','TD','BR','BU'].some(function(k){if(EV_RX[k].test(paren)){key=k;return true}});
+  if(key) return matchContestant(ev(key),rest);
+  var nm=norm(rest.replace(/\(.*?\)/g,'')); if(!nm) return null; var hits=[];
+  S.events.forEach(function(e){e.list.forEach(function(n,j){var nn=norm(n); if(nn===nm||nn.indexOf(nm)>=0||nm.indexOf(nn)>=0) hits.push(e.key+'-'+(j+1))})});
+  return hits.length===1?hits[0]:null;
+}
+function parseLineups(text){
+  var blocks=[], cur=null;
+  text.split(/\r?\n/).forEach(function(line){
+    var t=line.replace(/^[\s>*\-•]+/,'').trim(); if(!t) return;
+    if(/^player\s*:/i.test(t)){cur={name:t.replace(/^player\s*:/i,'').trim(),picks:{},tbp:'',errors:[]};blocks.push(cur);return}
+    if(!cur) return;
+    var ci=t.indexOf(':'); if(ci<0) return;
+    var head=t.slice(0,ci), rest=t.slice(ci+1).trim();
+    if(/tie\s*breaker/i.test(head)){var tid=matchAny(rest); if(tid) cur.tbp=tid; else if(/[a-z]/i.test(rest.replace(/none/i,''))) cur.errors.push('Tiebreaker pick: couldn\'t match "'+rest+'"'); return}
+    if(/salary/i.test(head)) return;
+    var key=null; ['TRH','TRL','BB','SW','SB','TD','BR','BU'].some(function(k){if(EV_RX[k].test(head)){key=k;return true}});
+    if(!key) return;
+    var id=matchContestant(ev(key),rest);
+    if(id) cur.picks[key]=id; else cur.errors.push(ev(key).label+': couldn\'t match "'+rest+'"');
+  });
+  return blocks;
+}
+function addRosters(){
+  var res=parseLineups($('#paste').value), out=[];
+  if(!res.length){$('#paste-res').innerHTML='<li class="bad">No lineup found. Each lineup needs a "Player: Name" line followed by the event lines.</li>';return}
+  res.forEach(function(b){
+    var miss=S.events.filter(function(e){return !b.picks[e.key]}).map(function(e){return e.label});
+    if(!b.name){out.push('<li class="bad">Skipped a lineup with no player name.</li>');return}
+    if(miss.length){out.push('<li class="bad"><strong>'+esc(b.name)+'</strong> not added. Missing or unmatched: '+esc(miss.join(', '))+(b.errors.length?'<br><span class="small">'+b.errors.map(esc).join('<br>')+'</span>':'')+'</li>');return}
+    var sal=salary(b.picks), existing=-1;
+    S.players.forEach(function(p,i){if(norm(p.name)===norm(b.name)) existing=i});
+    var rec={name:b.name,picks:b.picks,tbp:b.tbp||'',addedAt:new Date().toISOString()};
+    if(existing>=0) S.players[existing]=rec; else S.players.push(rec);
+    var warn=[]; if(sal>S.cap) warn.push('over the cap by '+money(sal-S.cap)); if(!b.tbp) warn.push('no tiebreaker pick');
+    out.push('<li class="'+(warn.length?'bad':'ok')+'"><strong>'+esc(b.name)+'</strong> '+(existing>=0?'updated':'added')+' · salary '+money(sal)+(warn.length?' · Check: '+warn.join(', '):'')+'</li>');
+  });
+  save(); refreshChrome(); renderPlayerList();
+  $('#paste-res').innerHTML=out.join('');
+}
+function renderPlayerList(){
+  var el=$('#plist'); if(!el) return;
+  if(!S.players.length){el.innerHTML='<p class="note">No rosters added yet.</p>';return}
+  el.innerHTML='<div style="overflow-x:auto"><table class="data num"><thead><tr><th>Player</th><th class="r">Salary</th><th class="r">Tiebreaker</th><th class="r">Points</th><th></th></tr></thead><tbody>'+
+  S.players.map(function(p,i){var sal=salary(p.picks);return '<tr><td><strong>'+esc(p.name)+'</strong>'+(sal>S.cap?' <span class="chip warn">over cap</span>':'')+'</td><td class="r">'+money(sal)+'</td><td class="r">'+tbLabel(p)+'</td><td class="r">'+pTotal(p).toLocaleString('en-US')+'</td><td class="r"><button class="btn sm danger" data-del="'+i+'">Remove</button></td></tr>'}).join('')+
+  '</tbody></table></div>';
+  $$('[data-del]',el).forEach(function(b){b.addEventListener('click',function(){
+    if(b.dataset.armed){S.players.splice(+b.dataset.del,1);save();refreshChrome();renderPlayerList();return}
+    b.dataset.armed='1'; b.textContent='Confirm remove';
+  })});
+}
+function buildExport(){
+  save();
+  var data=JSON.stringify(S).replace(/</g,'\\u003c');
+  var head=$$('[data-keep]').filter(function(e){return e.tagName!=='SCRIPT'}).map(function(e){return e.outerHTML}).join('\n');
+  return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'+head+
+    '\n</head>\n<body>\n<div id="app"></div>\n<script data-keep id="league-data" type="application/json">'+data+'<\/script>\n'+$('#app-js').outerHTML+'\n</body>\n</html>\n';
+}
+function download(html){
+  try{var blob=new Blob([html],{type:'text/html'}), a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='index.html'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}catch(e){}
+}
+function doExport(){
+  var html=buildExport(), ta=$('#exp-code');
+  ta.value=html; ta.hidden=false; $('#dl').hidden=false; $('#copy-code').hidden=false;
+  download(html);
+  $('#exp-msg').className='msg ok'; $('#exp-msg').textContent='Built. If no download started, use Copy code and save it as index.html.';
+  refreshChrome();
+}
+
+/* ---------- Boot ---------- */
+shell(); renderRules(); refreshChrome(); renderLock();
+setInterval(function(){renderLock(); if(current==='builder'&&$('#copy')) updBuilder()},30000);
+var h=(location.hash||'').replace('#','');
+go(h||'builder');
+window.addEventListener('hashchange',function(){var t=(location.hash||'').replace('#',''); if(t&&t!==current) go(t)});
+})();
+</script>
+
+</html>
