@@ -49,7 +49,7 @@ button,input,select,textarea{font:inherit; color:inherit}
 .lock b{color:var(--brass-hi)}
 .lock.locked{border-color:color-mix(in srgb, var(--danger) 70%, transparent)}
 .pool{padding-block:0 14px}
-.pool-in{border:2px dashed color-mix(in srgb, var(--brass-hi) 55%, transparent); border-radius:12px; padding:12px 14px; display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:10px 14px; background:var(--band-2)}
+.pool-in{border:2px dashed color-mix(in srgb, var(--brass-hi) 55%, transparent); border-radius:12px; padding:12px 14px; display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:10px 14px; background:var(--band-2)}
 .pool-cell{min-width:0}
 .pool-label{font-family:var(--cond); text-transform:uppercase; letter-spacing:.08em; font-size:.75rem; color:var(--band-muted)}
 .pool-val{font-family:var(--cond); font-weight:700; font-size:1.6rem; line-height:1.1; color:var(--brass-hi)}
@@ -58,7 +58,7 @@ button,input,select,textarea{font:inherit; color:inherit}
 .tabs button{appearance:none; border:0; background:transparent; color:var(--band-muted); font-family:var(--cond); font-weight:600; font-size:1.05rem; letter-spacing:.04em; text-transform:uppercase; padding:12px 14px 11px; border-bottom:3px solid transparent; cursor:pointer; white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--band-ink); border-bottom-color:var(--brass-hi)}
 .tabs button:hover{color:var(--band-ink)}
-@media (max-width:640px){.pool-in{grid-template-columns:1fr 1fr 1fr}.pool-cell.total{grid-column:1/-1}.pool-val{font-size:1.3rem}}
+@media (max-width:640px){.pool-in{grid-template-columns:1fr 1fr}.pool-cell.total{grid-column:1/-1}.pool-val{font-size:1.3rem}}
 
 main{padding-block:20px 48px; display:grid; grid-template-columns:minmax(0,1fr); gap:20px}
 #view{min-width:0}
@@ -186,7 +186,7 @@ table.pay td.tot{font-weight:700; text-align:right; padding-right:10px; font-var
 .footer{padding-block:0 32px; color:var(--muted); font-size:.8rem}
 </style>
 <div id="app"></div>
-<script data-keep id="league-data" type="application/json">{"version":1,"updatedAt":"2026-12-04T00:12:23.363Z","leagueName":"NFR Salary-Cap Fantasy","buyIn":15,"cap":650000,"lockISO":"2026-12-04T01:45:00.000Z","events":[{"key":"BB","label":"Bareback Riding","list":["Bradlee Miller","Jacob Lees","Jess Pope","Kade Sonnier","Keenan Hayes","Cooper Cooke","Clayton Biglow","Leighton Berry","R.C. Landingham","Cole Reiner","Jayco Roper","Tanner Aus","Luke Thrash","Garrett Shadbolt","Mason Stuller"]},{"key":"SW","label":"Steer Wrestling","list":["Jesse Brown","Tyler Waguespack","Cash Robb","Dalton Massey","Rowdy Parrott","Seth Peterson","Ty Erickson","Tristan Martin","J.D. Struxness","Riley Duvall","Gavin Soileau","Mike McGinn","Bridger Anderson","Trisyn Kalawaia","Holden Myers"]},{"key":"TRH","label":"Team Roping – Header","list":["Kaleb Driggers","Tyler Tryan","Korbin Rice","James Arviso","Lightning Aguilera","Andrew Ward","Tanner Tomlinson","Jake Smith","Cody Snow","Derrick Begay","Brye Crites","Dustin Egusquiza","Clay Smith","Ketch Kelton","Dawson Graham"]},{"key":"TRL","label":"Team Roping – Heeler","list":["Junior Nogueira","Nicky Northcott","Cooper Freeman","Levi Lord","Jake Long","Coleby Payne","Ross Ashford","Lane Mitchell","Kaden Profili","Denton Dunning","Douglas Rich","Dillon Graham","Trey Yates","J.C. Flake","Colter Todd"]},{"key":"SB","label":"Saddle Bronc Riding","list":["Rusty Wright","Zeke Thurston","Stetson Wright","Ryder Wright","Sage Newman","Kade Bruno","Brody Wells","Wyatt Casper","Chase Brooks","Waitley Sharon","Quinten Taylor","Kolby Wanchuk","Statler Wright","Damian Brennan","Ben Andersen"]},{"key":"TD","label":"Tie-Down Roping","list":["Riley Webb","Haven Meged","Joel Harris","Kincade Henry","Shane Hanchey","Ty Harris","Trevor Hale","Brushton Minton","John Douch","Cory Solomon","Zack Jongbloed","Tyler \"Buck\" Calhoun","Bryce Derrer","Shad Mayfield","Quade Hiatt"]},{"key":"BR","label":"Barrel Racing","list":["Hayle Gibson-Stillwell","Emily Beisel","Carlee Otero","Kassie Mowry","Hailey Kinsel","Michelle Alley","Tayla Moeykens","Megan McLeod-Sprague","Lisa Lockhart","Sydney Graham","Katelyn Scott","Makenzie Mayes","Kathy Grimes","Andrea Busby","Tricia Aldridge"]},{"key":"BU","label":"Bull Riding","list":["Noah Lee","Tristen Hutchings","Luke Mackey","Stetson Wright","T.J. Gray","John Crimber","Hayden Welsh","Qynn Andersen","Hudson Bolton","Lane Vaughan","Colten Fritzlan","Braxton Whitesell","Cooper James","Josh Frost","Jake Gardner"]}],"notes":{},"earn":{},"players":[{"name":"Jake Strobel","picks":{"BB":"BB-3","SW":"SW-13","TRH":"TRH-15","TRL":"TRL-15","SB":"SB-1","TD":"TD-12","BR":"BR-5","BU":"BU-4"},"tbp":"SB-1","addedAt":"2026-12-03T22:10:52.000Z"},{"name":"Luke Rath","picks":{"BB":"BB-14","SW":"SW-15","TRH":"TRH-11","TRL":"TRL-11","SB":"SB-3","TD":"TD-4","BR":"BR-4","BU":"BU-4"},"tbp":"SB-3","addedAt":"2026-12-03T22:11:30.522479Z"},{"name":"Wyatt","picks":{"BB":"BB-11","SW":"SW-2","TRH":"TRH-6","TRL":"TRL-15","SB":"SB-12","TD":"TD-4","BR":"BR-14","BU":"BU-4"},"tbp":"SW-2","addedAt":"2026-12-03T22:11:30.522578Z"},{"name":"Brady","picks":{"BB":"BB-3","SW":"SW-7","TRH":"TRH-13","TRL":"TRL-15","SB":"SB-13","TD":"TD-1","BR":"BR-14","BU":"BU-4"},"tbp":"BU-6","addedAt":"2026-12-03T23:40:34.428304Z"},{"name":"Cyrenica","picks":{"BB":"BB-5","SW":"SW-1","TRH":"TRH-6","TRL":"TRL-5","SB":"SB-13","TD":"TD-14","BR":"BR-15","BU":"BU-6"},"tbp":"BU-1","addedAt":"2026-12-04T00:09:50.787285Z"},{"name":"Brenna","picks":{"BB":"BB-5","SW":"SW-6","TRH":"TRH-11","TRL":"TRL-11","SB":"SB-8","TD":"TD-14","BR":"BR-4","BU":"BU-3"},"tbp":"BU-1","addedAt":"2026-12-04T00:12:23.363083Z"}]}</script>
+<script data-keep id="league-data" type="application/json">{"version":1,"updatedAt":"2026-12-04T00:12:23.363Z","leagueName":"NFR Salary-Cap Fantasy","buyIn":15,"dailyBuyIn":10,"cap":650000,"lockISO":"2026-12-04T01:45:00.000Z","events":[{"key":"BB","label":"Bareback Riding","list":["Bradlee Miller","Jacob Lees","Jess Pope","Kade Sonnier","Keenan Hayes","Cooper Cooke","Clayton Biglow","Leighton Berry","R.C. Landingham","Cole Reiner","Jayco Roper","Tanner Aus","Luke Thrash","Garrett Shadbolt","Mason Stuller"]},{"key":"SW","label":"Steer Wrestling","list":["Jesse Brown","Tyler Waguespack","Cash Robb","Dalton Massey","Rowdy Parrott","Seth Peterson","Ty Erickson","Tristan Martin","J.D. Struxness","Riley Duvall","Gavin Soileau","Mike McGinn","Bridger Anderson","Trisyn Kalawaia","Holden Myers"]},{"key":"TRH","label":"Team Roping – Header","list":["Kaleb Driggers","Tyler Tryan","Korbin Rice","James Arviso","Lightning Aguilera","Andrew Ward","Tanner Tomlinson","Jake Smith","Cody Snow","Derrick Begay","Brye Crites","Dustin Egusquiza","Clay Smith","Ketch Kelton","Dawson Graham"]},{"key":"TRL","label":"Team Roping – Heeler","list":["Junior Nogueira","Nicky Northcott","Cooper Freeman","Levi Lord","Jake Long","Coleby Payne","Ross Ashford","Lane Mitchell","Kaden Profili","Denton Dunning","Douglas Rich","Dillon Graham","Trey Yates","J.C. Flake","Colter Todd"]},{"key":"SB","label":"Saddle Bronc Riding","list":["Rusty Wright","Zeke Thurston","Stetson Wright","Ryder Wright","Sage Newman","Kade Bruno","Brody Wells","Wyatt Casper","Chase Brooks","Waitley Sharon","Quinten Taylor","Kolby Wanchuk","Statler Wright","Damian Brennan","Ben Andersen"]},{"key":"TD","label":"Tie-Down Roping","list":["Riley Webb","Haven Meged","Joel Harris","Kincade Henry","Shane Hanchey","Ty Harris","Trevor Hale","Brushton Minton","John Douch","Cory Solomon","Zack Jongbloed","Tyler \"Buck\" Calhoun","Bryce Derrer","Shad Mayfield","Quade Hiatt"]},{"key":"BR","label":"Barrel Racing","list":["Hayle Gibson-Stillwell","Emily Beisel","Carlee Otero","Kassie Mowry","Hailey Kinsel","Michelle Alley","Tayla Moeykens","Megan McLeod-Sprague","Lisa Lockhart","Sydney Graham","Katelyn Scott","Makenzie Mayes","Kathy Grimes","Andrea Busby","Tricia Aldridge"]},{"key":"BU","label":"Bull Riding","list":["Noah Lee","Tristen Hutchings","Luke Mackey","Stetson Wright","T.J. Gray","John Crimber","Hayden Welsh","Qynn Andersen","Hudson Bolton","Lane Vaughan","Colten Fritzlan","Braxton Whitesell","Cooper James","Josh Frost","Jake Gardner"]}],"notes":{},"earn":{},"players":[{"name":"Jake Strobel","picks":{"BB":"BB-3","SW":"SW-13","TRH":"TRH-15","TRL":"TRL-15","SB":"SB-1","TD":"TD-12","BR":"BR-5","BU":"BU-4"},"tbp":"SB-1","addedAt":"2026-12-03T22:10:52.000Z"},{"name":"Luke Rath","picks":{"BB":"BB-14","SW":"SW-15","TRH":"TRH-11","TRL":"TRL-11","SB":"SB-3","TD":"TD-4","BR":"BR-4","BU":"BU-4"},"tbp":"SB-3","addedAt":"2026-12-03T22:11:30.522479Z"},{"name":"Wyatt","picks":{"BB":"BB-11","SW":"SW-2","TRH":"TRH-6","TRL":"TRL-15","SB":"SB-12","TD":"TD-4","BR":"BR-14","BU":"BU-4"},"tbp":"SW-2","addedAt":"2026-12-03T22:11:30.522578Z"},{"name":"Brady","picks":{"BB":"BB-3","SW":"SW-7","TRH":"TRH-13","TRL":"TRL-15","SB":"SB-13","TD":"TD-1","BR":"BR-14","BU":"BU-4"},"tbp":"BU-6","addedAt":"2026-12-03T23:40:34.428304Z"},{"name":"Cyrenica","picks":{"BB":"BB-5","SW":"SW-1","TRH":"TRH-6","TRL":"TRL-5","SB":"SB-13","TD":"TD-14","BR":"BR-15","BU":"BU-6"},"tbp":"BU-1","addedAt":"2026-12-04T00:09:50.787285Z"},{"name":"Brenna","picks":{"BB":"BB-5","SW":"SW-6","TRH":"TRH-11","TRL":"TRL-11","SB":"SB-8","TD":"TD-14","BR":"BR-4","BU":"BU-3"},"tbp":"BU-1","addedAt":"2026-12-04T00:12:23.363083Z"}]}</script>
 <script data-keep id="app-js">
 (function(){
 'use strict';
@@ -195,10 +195,16 @@ var LS={get:function(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v)
 var K_STATE='nfr26.league.v1', K_DRAFT='nfr26.draft.v1', K_EVF='nfr26.evfilter';
 var EMBED=JSON.parse($('#league-data').textContent);
 var S=(function(){var l=LS.get(K_STATE); if(l&&l.updatedAt&&l.version===EMBED.version&&(!EMBED.updatedAt||l.updatedAt>EMBED.updatedAt)) return l; return JSON.parse(JSON.stringify(EMBED));})();
-S.buyIn=EMBED.buyIn; S.cap=EMBED.cap; S.lockISO=EMBED.lockISO;
+S.buyIn=EMBED.buyIn; S.dailyBuyIn=EMBED.dailyBuyIn||0; S.cap=EMBED.cap; S.lockISO=EMBED.lockISO;
 var ROUNDS=['R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','Avg'];
 var TIERS=[[2,130000],[4,110000],[7,90000],[10,75000],[13,60000],[15,45000]];
 function price(seed){for(var i=0;i<TIERS.length;i++) if(seed<=TIERS[i][0]) return TIERS[i][1]; return 45000;}
+function money2(n){var c=Math.round((n||0)*100)/100;return '$'+c.toLocaleString('en-US',{minimumFractionDigits:c%1?2:0,maximumFractionDigits:2})}
+function nightPot(){return S.players.length*(S.dailyBuyIn||0)/10}
+function nightly(){var out=[];for(var r=0;r<10;r++){var played=false;for(var k in S.earn){if(+earnArr(k)[r]>0){played=true;break}} if(!played){out.push(null);continue}
+  var sc=S.players.map(function(p){var t=0;S.events.forEach(function(e){var id=p.picks[e.key]; if(id) t+=+earnArr(id)[r]||0});return {name:p.name,t:t}});
+  var mx=Math.max.apply(null,sc.map(function(x){return x.t})), w=sc.filter(function(x){return x.t===mx&&mx>0});
+  out.push({r:r,max:mx,w:w,each:w.length?nightPot()/w.length:0})} return out}
 function money(n){return '$'+Math.round(n||0).toLocaleString('en-US')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function parseNum(v){var n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0}
@@ -233,22 +239,24 @@ function renderRules(){
    '<div><strong>How to play</strong><ul>'+
    '<li>Build a team in <b>Team Builder</b>: 1 contestant from each of the 8 events.</li>'+
    '<li>Stay at or under the <b>'+money(S.cap)+'</b> salary cap.</li>'+
-   '<li>Choose a <b>tiebreaker pick</b>: any one contestant from any event, with no salary cap. It doesn\'t add to your points.</li>'+
-   '<li>Tap <b>Copy lineup</b> and paste it to the commissioner in the group chat with your '+money(S.buyIn)+' buy-in.</li></ul></div>'+
+   '<li>Choose a <b>tiebreaker pick</b>: any one contestant from any event, with no salary cap. It doesn\'t add to your total.</li>'+
+   '<li>Tap <b>Copy lineup</b> and paste it to the commissioner in the group chat with your '+money(S.buyIn+S.dailyBuyIn)+' buy-in ('+money(S.buyIn)+' grand prize + '+money(S.dailyBuyIn)+' daily pot).</li></ul></div>'+
    '<div><strong>Scoring</strong><ul>'+
-   '<li>$1 of real NFR prize money = 1 point.</li>'+
+   '<li>Your score is the real NFR prize money your 8 picks win, in dollars.</li>'+
    '<li>Counts Rounds 1–10 payouts plus the final NFR Average payout.</li>'+
    '<li>Team roping headers and heelers score individually.</li>'+
    '<li>Ties go to the team whose tiebreaker pick won more NFR money.</li>'+
-   '<li>Payouts: 1st 60%, 2nd 30%, 3rd 10% of the pot.</li></ul></div>'+
+   '<li><b>Grand prize</b> ('+money(S.buyIn)+' each): 1st 60%, 2nd 30%, 3rd 10%.</li>'+
+   '<li><b>Daily pot</b> ('+money(S.dailyBuyIn)+' each): split evenly over Rounds 1–10. Each night goes to the team that won the most money in that round. Ties split that night. The Average counts only toward the grand prize.</li></ul></div>'+
    '<div><strong>Salary by regular-season seed</strong><table class="tier-table num"><tbody>'+
    '<tr><td>Seeds 1–2</td><td>$130,000</td></tr><tr><td>Seeds 3–4</td><td>$110,000</td></tr><tr><td>Seeds 5–7</td><td>$90,000</td></tr><tr><td>Seeds 8–10</td><td>$75,000</td></tr><tr><td>Seeds 11–13</td><td>$60,000</td></tr><tr><td>Seeds 14–15</td><td>$45,000</td></tr></tbody></table></div>';
 }
 function renderPool(){
   var n=S.players.length, pot=n*S.buyIn;
   $('#pool').innerHTML=
-   '<div class="pool-cell total"><div class="pool-label">Prize pool</div><div class="pool-val num">'+money(pot)+'</div><div class="pool-sub num">'+n+' '+(n===1?'entry':'entries')+' × '+money(S.buyIn)+' buy-in</div></div>'+
-   [['1st',.6],['2nd',.3],['3rd',.1]].map(function(p){return '<div class="pool-cell"><div class="pool-label">'+p[0]+' · '+Math.round(p[1]*100)+'%</div><div class="pool-val num">'+money(pot*p[1])+'</div></div>'}).join('');
+   '<div class="pool-cell total"><div class="pool-label">Grand prize pool</div><div class="pool-val num">'+money(pot)+'</div><div class="pool-sub num">'+n+' '+(n===1?'entry':'entries')+' × '+money(S.buyIn)+' grand prize</div></div>'+
+   [['1st',.6],['2nd',.3],['3rd',.1]].map(function(p){return '<div class="pool-cell"><div class="pool-label">'+p[0]+' · '+Math.round(p[1]*100)+'%</div><div class="pool-val num">'+money2(pot*p[1])+'</div></div>'}).join('')+
+   '<div class="pool-cell"><div class="pool-label">Daily winner</div><div class="pool-val num">'+money2(nightPot())+'</div><div class="pool-sub">per night · R1–R10</div></div>';
 }
 function isLocked(){return Date.now()>=new Date(S.lockISO).getTime()}
 function renderLock(){
@@ -357,17 +365,22 @@ function renderLeaderboard(){
   var v=$('#view'), rows=standings(), pot=S.players.length*S.buyIn, share={1:.6,2:.3,3:.1};
   if(!rows.length){v.innerHTML='<div class="empty"><h3>No teams yet</h3><p class="muted">Rosters show up here once the commissioner pastes them in on the Payouts &amp; Commish tab.<br>Build yours on the Team Builder tab and send it before 5:45 PM PT.</p></div>';return}
   var started=anyEarnings();
-  v.innerHTML='<section style="display:grid;gap:12px"><div class="row" style="justify-content:space-between"><h2>Standings</h2><span class="muted small">'+(started?'Updated '+esc(fmtTime(S.updatedAt)):'Round 1 is tonight. Points appear after payouts are posted.')+'</span></div>'+
-  '<div class="lb"><div class="lb-head"><span style="text-align:center">Rank</span><span>Player</span><span style="text-align:right">Points</span><span style="text-align:right">Tiebreaker</span><span></span></div>'+
+  v.innerHTML='<section style="display:grid;gap:12px"><div class="row" style="justify-content:space-between"><h2>Standings</h2><span class="muted small">'+(started?'Updated '+esc(fmtTime(S.updatedAt)):'Round 1 is tonight. Winnings appear after payouts are posted.')+'</span></div>'+
+  '<div class="lb"><div class="lb-head"><span style="text-align:center">Rank</span><span>Player</span><span style="text-align:right">Winnings</span><span style="text-align:right">Tiebreaker</span><span></span></div>'+
   rows.map(function(r){
-    var sal=salary(r.p.picks), prize=share[r.rank]&&started?' <span class="chip gold num">'+money(pot*share[r.rank])+'</span>':'';
-    return '<details class="lb-row p'+r.rank+'"><summary><span class="rank num">'+r.rank+'</span><span><span class="lb-name">'+esc(r.p.name)+'</span>'+prize+(sal>S.cap?' <span class="chip warn">over cap</span>':'')+'<span class="lb-mobile num">Tiebreaker: '+tbLabel(r.p)+'</span></span><span class="pts num">'+r.total.toLocaleString('en-US')+'</span><span class="tb small">'+tbLabel(r.p)+'</span></summary>'+
+    var sal=salary(r.p.picks), prize=share[r.rank]&&started?' <span class="chip gold num">'+money2(pot*share[r.rank])+'</span>':'';
+    return '<details class="lb-row p'+r.rank+'"><summary><span class="rank num">'+r.rank+'</span><span><span class="lb-name">'+esc(r.p.name)+'</span>'+prize+(sal>S.cap?' <span class="chip warn">over cap</span>':'')+'<span class="lb-mobile num">Tiebreaker: '+tbLabel(r.p)+'</span></span><span class="pts num">'+money(r.total)+'</span><span class="tb small">'+tbLabel(r.p)+'</span></summary>'+
     '<div class="lb-detail"><table class="data num"><thead><tr><th>Event</th><th>Pick</th><th class="r">Seed</th><th class="r">Salary</th><th class="r">Earnings</th></tr></thead><tbody>'+
     S.events.map(function(e){var c=cById(r.p.picks[e.key]);return '<tr><td class="muted">'+esc(e.label)+'</td><td><strong>'+(c?esc(c.name):'<span class="muted">none</span>')+'</strong></td><td class="r">'+(c?'#'+c.seed:'')+'</td><td class="r">'+(c?money(c.price):'')+'</td><td class="r"><strong>'+(c?money(cTotal(c.id)):'')+'</strong></td></tr>'}).join('')+
     '<tr><td colspan="3"><strong>Total</strong></td><td class="r">'+money(sal)+'</td><td class="r"><strong>'+money(r.total)+'</strong></td></tr>'+
     (function(){var c=cById(r.p.tbp);return '<tr><td class="muted">Tiebreaker pick</td><td><strong>'+(c?esc(c.name):'<span class="muted">none</span>')+'</strong>'+(c?' <span class="muted small">'+esc(c.evLabel)+'</span>':'')+'</td><td class="r">'+(c?'#'+c.seed:'')+'</td><td class="r muted">no cap</td><td class="r">'+(c?money(cTotal(c.id)):'')+'</td></tr>'})()+
     '</tbody></table></div></details>';
-  }).join('')+'</div></section>';
+  }).join('')+'</div></section>'+
+  '<section class="panel" style="margin-top:20px"><div class="row" style="justify-content:space-between"><h2>Nightly winners</h2><span class="muted small num">'+money2(nightPot())+' per night</span></div>'+
+  '<p class="note">The team that wins the most money in a round takes that night\'s daily pot. Ties split it.</p>'+
+  '<div style="overflow-x:auto"><table class="data num"><thead><tr><th>Round</th><th>Winner</th><th class="r">Round winnings</th><th class="r">Prize</th></tr></thead><tbody>'+
+  nightly().map(function(n,i){return '<tr><td>Round '+(i+1)+'</td>'+(n?'<td><strong>'+(n.w.length?n.w.map(function(x){return esc(x.name)}).join(' &amp; '):'<span class="muted">nobody cashed</span>')+'</strong></td><td class="r">'+money(n.max)+'</td><td class="r">'+(n.w.length?money2(n.each)+(n.w.length>1?' each':''):'')+'</td>':'<td class="muted" colspan="3">Not run yet</td>')+'</tr>'}).join('')+
+  '</tbody></table></div></section>';
 }
 
 /* ---------- Tab 3: Payouts & Commissioner ---------- */
@@ -486,8 +499,8 @@ function addRosters(){
 function renderPlayerList(){
   var el=$('#plist'); if(!el) return;
   if(!S.players.length){el.innerHTML='<p class="note">No rosters added yet.</p>';return}
-  el.innerHTML='<div style="overflow-x:auto"><table class="data num"><thead><tr><th>Player</th><th class="r">Salary</th><th class="r">Tiebreaker</th><th class="r">Points</th><th></th></tr></thead><tbody>'+
-  S.players.map(function(p,i){var sal=salary(p.picks);return '<tr><td><strong>'+esc(p.name)+'</strong>'+(sal>S.cap?' <span class="chip warn">over cap</span>':'')+'</td><td class="r">'+money(sal)+'</td><td class="r">'+tbLabel(p)+'</td><td class="r">'+pTotal(p).toLocaleString('en-US')+'</td><td class="r"><button class="btn sm danger" data-del="'+i+'">Remove</button></td></tr>'}).join('')+
+  el.innerHTML='<div style="overflow-x:auto"><table class="data num"><thead><tr><th>Player</th><th class="r">Salary</th><th class="r">Tiebreaker</th><th class="r">Winnings</th><th></th></tr></thead><tbody>'+
+  S.players.map(function(p,i){var sal=salary(p.picks);return '<tr><td><strong>'+esc(p.name)+'</strong>'+(sal>S.cap?' <span class="chip warn">over cap</span>':'')+'</td><td class="r">'+money(sal)+'</td><td class="r">'+tbLabel(p)+'</td><td class="r">'+money(pTotal(p))+'</td><td class="r"><button class="btn sm danger" data-del="'+i+'">Remove</button></td></tr>'}).join('')+
   '</tbody></table></div>';
   $$('[data-del]',el).forEach(function(b){b.addEventListener('click',function(){
     if(b.dataset.armed){S.players.splice(+b.dataset.del,1);save();refreshChrome();renderPlayerList();return}
